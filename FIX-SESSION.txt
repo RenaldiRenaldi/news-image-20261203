@@ -1,0 +1,11 @@
+Fix session: 01a23c29-4b87-7173-8c44-6d0b8ac87b56
+Rollout: /home/hatch/.codex/sessions/2026/12/03/rollout-2026-12-03T20-47-49-01a23c29-4b87-7173-8c44-6d0b8ac87b56.jsonl
+First authoring session: 01a23c07-a068-75c2-a72c-79bc87e6bb3b
+The eventual submission bundle must include BOTH authoring sessions, preserving
+the first session's authorship evidence plus this session's visual revisions.
+Scope: visual fixes only; no submission authorized in this round.
+Combined evidence bundle: verification/transcripts-fix.tar.gz (first + fix session).
+Verified: PNG 1024x1024, 318821 bytes; two main.ts runs exit 0 and byte-identical.
+Opened final 300px, 512px and 1024px renders; all four requested fixes visible.
+Original text labels checked verbatim; only the requested J. HUANG nameplate added.
+Local kit check: ok:true, zero failed checks; no seal or submit performed.

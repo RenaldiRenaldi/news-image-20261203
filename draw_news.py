@@ -24,13 +24,23 @@ def ellipse(coords, fill):
 def line(points, fill=INK, width=2):
     d.line([(round(x*S), round(y*S)) for x,y in points], fill, width*S)
 
-def text(x, y, words, size, fill=INK, bold=True, max_width=None):
+def text(x, y, words, size, fill=INK, bold=True, max_width=None, condensed=False):
     name = 'DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf'
-    font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+name, size*S)
+    path = '/usr/share/fonts/truetype/dejavu/' + name
+    font = ImageFont.truetype(path, size*S)
+    if condensed:
+        # Preserve full glyph coverage (including the arrow) and larger cap height.
+        natural_width = round(d.textlength(words, font=font)) + 2*S
+        lettering = Image.new('RGBA', (natural_width, size*S*2))
+        ImageDraw.Draw(lettering).text((0,0), words, font=font, fill=fill, anchor='lt')
+        target_width = min(round(natural_width*.94), round((max_width or 1024)*S))
+        lettering = lettering.resize((target_width, lettering.height), Image.Resampling.LANCZOS)
+        im.paste(lettering, (round(x*S),round(y*S)), lettering)
+        return
     if max_width:
         while d.textlength(words, font=font) > max_width*S:
             size -= 1
-            font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+name, size*S)
+            font = ImageFont.truetype(path, size*S)
     d.text((x*S, y*S), words, font=font, fill=fill, anchor='lt')
 
 def windows(x0,y0,x1,y1,dx=23,dy=23,color='#86a7ac'):
@@ -74,7 +84,6 @@ text(48,590,'4 KILLED',43,GOLD)
 
 # Riyadh: night palette, intercepted missile debris at an office tower.
 box((638,180,994,646),INK)
-ellipse((937,200,966,229),'#d5d9c4')
 for x,y,w in [(650,354,41),(691,315,44),(909,352,42),(956,386,31)]:
     box((x,y,x+w,511),'#34505a')
     windows(x+8,y+13,x+w-5,498,18,25,'#bcac77')
@@ -83,12 +92,26 @@ ellipse((681,291,704,314),GOLD)
 box((757,265,877,511),'#69868a')
 box((766,255,868,266),'#adc0b6')
 windows(770,278,867,492,23,24,'#d6ceae')
-poly([(779,298),(802,286),(820,300),(831,286),(846,307),(838,329),(816,341),(791,325)],INK)
-poly([(791,307),(809,301),(817,319),(802,328)],RED)
-for x,y,r in [(835,282,22),(856,261,28),(874,233,24)]:
+# A broken upper-right corner, with exposed slabs and smoke rising from impact.
+poly([(828,255),(849,270),(863,262),(877,280),(877,339),(862,329),
+      (852,341),(836,319),(817,316),(825,292),(813,280)],INK)
+poly([(838,285),(860,282),(870,302),(855,321),(833,310)],RED)
+poly([(851,289),(862,292),(860,307),(846,302)],GOLD)
+line([(834,268),(847,280),(839,287)],'#c2c9b7',3)
+line([(866,321),(857,335),(870,346)],'#adc0b6',3)
+for x,y,r in [(830,275,24),(812,247,27),(820,218,25),(840,201,20)]:
     ellipse((x-r,y-r,x+r,y+r),'#586b72')
-poly([(915,227),(928,233),(910,246)],'#d0b684')
-line([(947,205),(929,224)],'#d0b684',2)
+# Narrow torn missile fuselage travels down-left into the damaged corner.
+for x,y,r in [(975,196,9),(963,207,11),(949,221,12),(936,234,10)]:
+    ellipse((x-r,y-r,x+r,y+r),'#82928f')
+poly([(927,229),(939,239),(885,294),(872,299),(878,283)],'#d6dbcf')
+poly([(934,236),(939,239),(885,294),(872,299),(882,286)],'#8ba1a3')
+poly([(918,237),(918,221),(930,232)],'#a9b9b6')
+poly([(933,246),(949,246),(939,236)],'#a9b9b6')
+line([(923,241),(931,248)],INK,3)
+poly([(927,229),(932,232),(930,237),(936,236),(939,239)],INK)
+line([(881,300),(891,314)],GOLD,3)
+line([(874,305),(874,319)],GOLD,3)
 box((638,511,994,646),INK)
 box((638,452,994,514),INK)
 text(654,455,'MISSILE DEBRIS',27,PAPER,max_width=325)
@@ -110,31 +133,60 @@ ellipse((371,699,413,742),INK)
 box((144,740,208,774),INK)
 box((357,741,424,775),INK)
 box((30,769,502,796),'#896b53')
-poly([(201,829),(214,775),(252,761),(296,764),(326,786),(339,829)],'#202e34')
-poly([(257,768),(271,784),(285,766),(281,805),(263,805)],'#73877d')
+poly([(201,829),(214,775),(252,761),(296,764),(326,786),(339,829)],'#101416')
+poly([(252,765),(271,780),(290,765),(284,815),(258,815)],'#242a2c')
+# Black leather, broad folded lapels, silver zipper and reflected seam edges.
+poly([(249,763),(240,778),(258,802),(264,782)],'#40494b')
+poly([(293,765),(307,780),(283,803),(278,783)],'#4f595a')
+line([(271,785),(271,821)],'#b5bbb5',2)
+line([(219,783),(211,813)],'#637071',3)
+line([(318,791),(326,815)],'#485354',3)
+line([(228,801),(246,806)],'#8c9895',2)
 ellipse((246,698,298,763),'#d8ac83')
 poly([(245,729),(241,710),(249,695),(278,691),(297,703),(301,724),(288,713),(263,715)],'#c2c6bf')
 line([(249,730),(268,730),(271,737),(275,730),(294,730)],INK,2)
+line([(250,730),(251,737),(265,737),(268,730)],INK,2)
+line([(276,730),(278,737),(291,737),(294,730)],INK,2)
+ellipse((246,776,250,780),'#bdc5bf')
+ellipse((297,778,301,782),'#bdc5bf')
 line([(271,744),(279,744)],'#885f4d',2)
 line([(328,802),(337,755)],INK,3)
 ellipse((331,749,342,761),INK)
+box((47,803,189,822),'#d8c8a6',INK,1)
+text(56,805,'J. HUANG',19,INK,max_width=126)
 box((30,822,502,880),INK)
 text(44,834,'HUANG FACES SENATE',37,PAPER,max_width=444)
 box((40,671,491,697),PAPER)
 text(49,674,'NVIDIA / AI CHIPS TO CHINA',23,INK,max_width=433)
 
-# Lower right: Himalayan valley and a memorial, not a fresh flood scene.
+# Lower right: muddy flood in the valley behind the August flood memorial.
 box((520,664,994,880),'#cbdcda')
 poly([(520,794),(598,684),(644,740),(717,671),(793,756),(866,693),(994,800)],'#6e979b')
 poly([(566,728),(598,684),(625,720),(606,715),(597,723),(586,713)],PAPER)
 poly([(677,714),(717,671),(756,715),(731,706),(718,717),(707,703)],PAPER)
 poly([(520,810),(628,755),(709,803),(815,737),(994,799),(994,827),(520,827)],'#49767c')
-poly([(682,784),(715,784),(749,820),(822,827),(661,827),(705,811)],'#acc9c6')
+poly([(681,775),(716,778),(735,793),(767,799),(801,813),(835,827),
+      (632,827),(677,811),(699,800)],'#a18a65')
+poly([(700,783),(716,785),(733,802),(765,807),(794,821),(702,821),
+      (720,809),(708,796)],'#c5ad7d')
+line([(676,815),(698,810)],'#e2caa0',3)
+line([(747,814),(775,820)],'#e2caa0',3)
+line([(704,793),(718,796)],'#e2caa0',2)
+# Floating timber and a roof fragment make the floodwater explicit.
+line([(729,806),(753,812)],'#543f30',5)
+line([(741,802),(739,815)],'#543f30',3)
+poly([(675,819),(685,809),(700,818)],'#704d38')
+line([(788,819),(806,823)],'#543f30',4)
+line([(654,822),(674,819)],'#e2caa0',2)
+line([(758,802),(778,808)],'#e2caa0',2)
+ellipse((754,813,779,820),'#e2caa0')
+ellipse((756,813,777,817),'#a18a65')
 box((876,759,921,813),'#d4c8b0')
 poly([(866,760),(896,739),(930,760)],INK)
-for x in [848,862,937]:
-    box((x,800,x+5,815),GOLD)
-    ellipse((x-1,792,x+6,802),'#f5de91')
+for x in [840,857,939]:
+    box((x,795,x+10,820),GOLD)
+    poly([(x+5,778),(x-1,790),(x+1,795),(x+8,796),(x+11,790)],'#f5de91')
+    line([(x+5,792),(x+5,799)],INK,1)
 box((529,671,985,697),PAPER)
 text(538,674,'AUGUST FLOOD TOLL REVISED',23,INK,max_width=439)
 box((520,822,994,880),INK)
@@ -142,9 +194,9 @@ text(534,834,'NEPAL: 5,366 DEAD',39,PAPER,max_width=446)
 
 # Three succinct news wires; every story occupies one line.
 line([(30,904),(994,904)],INK,3)
-text(31,918,'ISRAEL: 6 BENNETT MPs DEFECT; EISENKOT BID REVIVED',27,max_width=962)
-text(31,950,'GOOGLE: GEMINI 4 LIVE / 0.39s VOICE RESPONSE',27,max_width=962)
-text(31,982,'PRABOWO: DANANTARA PLAN / 1,000 → 70 SOEs IN 2027',27,max_width=962)
+text(31,918,'ISRAEL: 6 BENNETT MPs DEFECT; EISENKOT BID REVIVED',30,max_width=962,condensed=True)
+text(31,950,'GOOGLE: GEMINI 4 LIVE / 0.39s VOICE RESPONSE',30,max_width=962,condensed=True)
+text(31,982,'PRABOWO: DANANTARA PLAN / 1,000 → 70 SOEs IN 2027',30,max_width=962,condensed=True)
 
 im = im.resize((1024,1024), Image.Resampling.LANCZOS)
 im.save(ROOT/'entry.png', optimize=True)
