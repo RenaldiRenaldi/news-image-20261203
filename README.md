@@ -6,7 +6,7 @@
 
 The World in One Day: an original illustrated newspaper for Thursday, 3 December 2026.
 
-Kyiv leads the edition, followed by Riyadh, Nvidia's Senate hearing and Nepal's newly revised August flood toll. Three short wires cover Israel, Google's Gemini launch and Indonesia's planned SOE consolidation. Illustration is symbolic, not a reconstruction or photograph.
+Kyiv leads the edition, followed by Riyadh, Nvidia's Senate hearing and Nepal's newly revised August flood toll. Three short wires cover Israel, the UN's record El Niño announcement and Indonesia's planned SOE consolidation. Illustration is symbolic, not a reconstruction or photograph.
 
 ![The World in One Day](entry.png)
 
@@ -21,6 +21,8 @@ Node 22.18+; standard library only, no network access. The program validates the
 The optional development renderer uses Python, Pillow and system DejaVu Sans fonts: `python3 draw_news.py`. It is not invoked by the competition entrypoint.
 
 `entry-300.png` and `entry-512.png` are inspection previews. The competition output is solely `entry.png`, a 1024 × 1024 PNG.
+
+Fix 2 clarifies the committee members and nameplate, floodwater, Riyadh skyline and Obolon sign; the second wire now reads “UN: EL NIÑO STRONGEST ON RECORD”. Session provenance is in `FIX2-SESSION.txt`.
 
 ---
 

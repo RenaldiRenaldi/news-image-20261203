@@ -1,0 +1,19 @@
+Fix 2 session: 01a23c32-5973-73a0-813b-18d9575e63ff
+Rollout: /home/hatch/.codex/sessions/2026/12/03/rollout-2026-12-03T20-57-42-01a23c32-5973-73a0-813b-18d9575e63ff.jsonl
+First authoring session: 01a23c07-a068-75c2-a72c-79bc87e6bb3b
+Fix 1 session: 01a23c29-4b87-7173-8c44-6d0b8ac87b56
+Combined evidence bundle: verification/transcripts-fix2.tar.gz
+Scope: five requested poster corrections; commit and push only, no submission.
+Visual review: opened 300px, 512px and 1024px; then reopened final 300px and
+512px after increasing the committee plaque lettering. All five fixes visible;
+no garbled text. Seated senators, J. HUANG and black leather jacket retained.
+PNG verified: 1024x1024, 325327 bytes, complete valid PNG, below 1 MiB.
+main.ts: two runs exit 0 with separate MAKEFUN_OUTPUT_DIR values
+(verification/fix2-a and verification/fix2-b); both byte-identical to entry.png.
+SHA256: 7c14647d225f9efcb4ea0a6416e7527f542876f5405f1201d05c0b64c406fe56
+Original labels compared programmatically with a567ae6: only the Google wire
+removed, the UN wire and two-line committee plaque added; all others exact.
+Kit worktree check with all three sessions: 14 passed, 0 failed, 5 skipped,
+5 checked at submission. thinking_reproduces 86.4%; thinking_revised passes.
+No seal or submit performed. Bundle is local verification evidence, ignored by
+git alongside the earlier bundles; entry and both previews are committed.
