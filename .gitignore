@@ -5,4 +5,5 @@ news-image-task.txt
 transcripts.tar.gz
 verification/
 grade-local/
+output/
 __pycache__/
